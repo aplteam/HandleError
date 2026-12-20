@@ -1,6 +1,7 @@
  {(rc more)}←GetResultFromSecondDyalogInstance wsname;buff;cmd;dmx;ridePort
 ⍝ This starts a second session of Dyalog and waits for it to finish. Whatever `⎕OFF` returns
 ⍝ is then returned as `rc`. `more` may provide additional information.
+ ('Workspace not found: ',wsname)⎕SIGNAL 22/⍨~⎕NEXISTS wsname ⍝ A runtime started on a missing WS waits for input for ever
  ridePort←9995
  :Select APLTreeUtils2.GetOperatingSystem ⍬
  :Case 'Win'
@@ -23,6 +24,7 @@
      wsname,←('.dws'≢APLTreeUtils2.Lowercase ¯4↑wsname)/'.dws'
      wsname←FilesAndDirs.NormalizePath wsname
      cmd←''
+     cmd,←'ENABLE_CEF=0'                       ⍝ Mac OS: dyalog.rt crashes with syserror 999 (rc=3) while initialising CEF
      cmd,←' ',2 ⎕NQ'.' 'GetEnvironment' 'DYALOG'
      cmd,←'/dyalog.rt '  ⍝ The development version will not ⎕OFF!
      cmd,←wsname

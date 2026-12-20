@@ -20,7 +20,7 @@
 
  QEN←⎕EN    ⍝ Because of stop vectors
  →T.GoToTidyUp 406≠QEN
- →T.GoToTidyUp~(≢⊃FilesAndDirs.Dir #.HandleErrorParms.errorFolder,'\')∊2 3   ⍝ DCF & HTML and a DWS but only on first attempt
+ →T.GoToTidyUp~(≢⊃FilesAndDirs.Dir #.HandleErrorParms.errorFolder,'/')∊2 3   ⍝ DCF & HTML and a DWS but only on first attempt
  R←T._OK
 
 ∆TidyUp:

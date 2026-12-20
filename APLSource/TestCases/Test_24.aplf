@@ -16,9 +16,9 @@
      local←2 ⎕NQ'.' 'GetEnvironment' 'LOCALAPPDATA'
      exe←2⊃⎕NPARTS{'"'∊⍵:1↓⍵/⍨1=+\'"'=⍵ ⋄ ⍵↑⍨¯1+⍵⍳' '}2 ⎕NQ'#' 'GetCommandLine'
 
-     ⎕WSID←'C:\apps\MyApp.dws'
+     ⎕WSID←'C:/apps/MyApp.dws'
      →T.GoToTidyUp(FilesAndDirs.NormalizePath local,'/MyApp/Errors')≢Folder 0
-     →T.GoToTidyUp ⎕WSID≢'C:\apps\MyApp.dws'
+     →T.GoToTidyUp ⎕WSID≢'C:/apps/MyApp.dws'
 
      ⎕WSID←'CLEAR WS'
      →T.GoToTidyUp(FilesAndDirs.NormalizePath local,'/ERROR_WS/Errors')≢Folder 0

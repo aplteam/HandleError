@@ -21,7 +21,7 @@
 
  {}FilesAndDirs.RmDir #.parms.errorFolder
 
- #.parms.errorFolder←('HandleError_',(⍕⎕TS)~' '),'\'
+ #.parms.errorFolder←('HandleError_',(⍕⎕TS)~' '),'/'
  :Trap 406
      {⎕SIGNAL ⍵}405
      →T.GoToTidyUp 1

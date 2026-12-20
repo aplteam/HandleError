@@ -18,11 +18,11 @@
      →T.GoToTidyUp 1
  :EndTrap
 
- filename←⊃FilesAndDirs.ListFiles home,'\*.html'
+ filename←⊃FilesAndDirs.ListFiles home,'/*.html'
  html←⊃⎕NGET filename
  →T.GoToTidyUp 3≠+/'&amp; and &lt; and&gt; are special characters'⍷html
 
  R←T._OK
 
 ∆TidyUp:
- {}FilesAndDirs.RmDir home,'/..'
+ {}FilesAndDirs.RmDir home                      ⍝ Not its parent: on Linux that is the current dir; `Cleanup` deals with it

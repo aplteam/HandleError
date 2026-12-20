@@ -5,7 +5,7 @@
  :If 0=≢parms.errorFolder
      buff←AppName ⎕WSID
      :If 'Win'≡APLTreeUtils2.GetOperatingSystem ⍬
-         parms.errorFolder←(2 ⎕NQ'.' 'GetEnvironment' 'LOCALAPPDATA'),'/',buff,'\Errors'
+         parms.errorFolder←(2 ⎕NQ'.' 'GetEnvironment' 'LOCALAPPDATA'),'/',buff,'/Errors'
      :Else
          parms.errorFolder←FilesAndDirs.PWD,'/Errors'
      :EndIf

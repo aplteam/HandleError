@@ -21,8 +21,8 @@
 
  →T.GoToTidyUp ⎕EN≠406
  ⎕DL 1
- →T.GoToTidyUp 3≠⍴⊃FilesAndDirs.Dir fullHome,'\'    ⍝ DCF & HTML & DWS (since acre 4)
- filename←⊃FilesAndDirs.ListFiles fullHome,'\*.dcf'
+ →T.GoToTidyUp 3≠⍴⊃FilesAndDirs.Dir fullHome,'/'    ⍝ DCF & HTML & DWS (since acre 4)
+ filename←⊃FilesAndDirs.ListFiles fullHome,'/*.dcf'
  fno←filename ⎕FTIE 0
  crash←⎕FREAD fno 1
  ⎕FUNTIE fno

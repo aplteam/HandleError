@@ -17,7 +17,7 @@
  ⎕WSID←''
  home←2⊃⎕NPARTS{'"'∊⍵:1↓⍵/⍨1=+\'"'=⍵ ⋄ ⍵↑⍨¯1+⍵⍳' '}2 ⎕NQ'#' 'GetCommandLine'
  :If 'WIN'≡APLTreeUtils2.Uppercase APLTreeUtils2.GetOperatingSystem ⍬
-     home←FilesAndDirs.NormalizePath'%LOCALAPPDATA%','/',home,'\Errors'
+     home←FilesAndDirs.NormalizePath'%LOCALAPPDATA%','/',home,'/Errors'
  :Else
      home←FilesAndDirs.PWD,'/Errors'
  :EndIf
@@ -32,8 +32,8 @@
 
  QEN←⎕EN  ⍝ Because of stop vectors.
  →T.GoToTidyUp QEN≠406
- →T.GoToTidyUp 3≠≢⊃FilesAndDirs.Dir home,'\'    ⍝ DCF & HTML & DWS (since acre 4); if this fails try with a fresh session: there might be a pointer from ⎕SE to #
- filename←⊃FilesAndDirs.ListFiles home,'\*.dcf'
+ →T.GoToTidyUp 3≠≢⊃FilesAndDirs.Dir home,'/'    ⍝ DCF & HTML & DWS (since acre 4); if this fails try with a fresh session: there might be a pointer from ⎕SE to #
+ filename←⊃FilesAndDirs.ListFiles home,'/*.dcf'
  fno←filename ⎕FTIE 0
  crash←⎕FREAD fno 1
  ⎕FUNTIE fno
@@ -45,4 +45,5 @@
 
 ∆TidyUp:
  ⎕WSID←WSID
- {}FilesAndDirs.RmDir FilesAndDirs.ExpandPath home,'/..'
+ {}FilesAndDirs.RmDir home
+ {}1 FilesAndDirs.RmDir FilesAndDirs.ExpandPath home,'/..'    ⍝ Only if empty: `Cleanup` does not know this folder

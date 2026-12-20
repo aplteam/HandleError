@@ -1,11 +1,10 @@
  R←Test_12(stopFlag batchFlag);path;rc;⎕TRAP;wsname;more
-⍝ Test "HandleError". Fires up a runtime instance (test_ws_2.dws) which should not ⎕OFF (CONTINUE.dws)
+⍝ Test "HandleError". Fires up a runtime instance (Test_WS_2.DWS) which should not ⎕OFF (CONTINUE.dws)
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
 
  :If 'Win'≢APLTreeUtils2.GetOperatingSystem ⍬
- ⍝ This is because under Linux/Mac-OS the Dyalog runtime behaves differently; this needs to be investigated.
-     R←T._WindowsOnly
-     :Return
+⍝ On Linux and Mac OS a runtime that does not ⎕OFF waits for input instead of ending, so the test would hang.
+     R←T._WindowsOnly ⋄ →0
  :EndIf
 
  R←T._Failed
@@ -13,8 +12,8 @@
 ⍝ Preconditions...
  ⎕TRAP←(405 'E' '406 ##.HandleError.Process  #.HandleErrorParms')(999 'C' '. ⍝ Deliberate error')(0 'N')
  FilesAndDirs.DeleteFile ##.CiderConfig.HOME,'/Tests/CONTINUE.dws'
- path←'"',1⊃APLTreeUtils2.SplitPath 1⊃#.GetCommandLineArgs
- wsname←##.CiderConfig.HOME,'\Tests\test_ws_2.dws'
+ path←'"',1⊃APLTreeUtils2.SplitPath 1⊃2 ⎕NQ'#' 'GetCommandLineArgs'
+ wsname←FilesAndDirs.NormalizePath ##.CiderConfig.HOME,'/Tests/Test_WS_2.DWS'   ⍝ Case matters on Linux and Mac OS
  #.⎕SHADOW'HandleErrorParms'
  #.HandleErrorParms←##.HandleError.CreateParms
  #.HandleErrorParms.returnCode←123
@@ -25,7 +24,7 @@
  (rc more)←GetResultFromSecondDyalogInstance wsname
 
  →T.GoToTidyUp~FilesAndDirs.Exists ##.CiderConfig.HOME,'/Tests/CONTINUE.dws'
- →T.GoToTidyUp 0≠≢⊃FilesAndDirs.Dir #.HandleErrorParms.errorFolder,'\'
+ →T.GoToTidyUp 0≠≢⊃FilesAndDirs.Dir #.HandleErrorParms.errorFolder,'/'
  R←T._OK
 
 ∆TidyUp:

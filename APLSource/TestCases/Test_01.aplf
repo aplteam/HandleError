@@ -20,8 +20,8 @@
 
  QEN←⎕EN  ⍝ Because of stop vectors.
  →T.GoToTidyUp QEN≠406
- →T.GoToTidyUp 3≠≢⊃FilesAndDirs.Dir home,'\'    ⍝ DCF & HTML & DWS
- filename←⊃FilesAndDirs.ListFiles home,'\*.dcf'
+ →T.GoToTidyUp 3≠≢⊃FilesAndDirs.Dir home,'/'    ⍝ DCF & HTML & DWS
+ filename←⊃FilesAndDirs.ListFiles home,'/*.dcf'
  fno←filename ⎕FTIE 0
  crash←⎕FREAD fno 1
  ⎕FUNTIE fno
@@ -32,4 +32,4 @@
  R←T._OK
 
 ∆TidyUp:
- {}FilesAndDirs.RmDir FilesAndDirs.ExpandPath home,'/..'
+ {}FilesAndDirs.RmDir home                      ⍝ Not its parent: on Linux that is the current dir; `Cleanup` deals with it
