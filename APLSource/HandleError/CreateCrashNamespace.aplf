@@ -6,7 +6,11 @@
  caller←Caller
  crash.(IO ML)←caller.(⎕IO ⎕ML)
  crash.CurrentDir←FilesAndDirs.PWD
- crash.CommandLine←2 ⎕NQ'#' 'GetCommandLine'
+ :If 'Win'≡APLTreeUtils2.GetOperatingSystem ⍬
+     crash.CommandLine←2 ⎕NQ'#' 'GetCommandLine'
+ :Else
+     crash.CommandLine←1↓⊃,/' ',¨2 ⎕NQ'#' 'GetCommandLineArgs'    ⍝ `GetCommandLine` returns 0 there
+ :EndIf
  :Trap (parms.trapInternalErrors)/0
      crash.(Category DM EM HelpURL EN ENX InternalLocation Message OSError)←qdmx.(Category DM EM HelpURL EN ENX InternalLocation Message OSError)
      own←(⍕⎕THIS),'.'                           ⍝ Functions of HandleError and its API...

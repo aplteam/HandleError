@@ -1,6 +1,7 @@
 (
  '* 5.2.1 ⋄ 2026-12-20'
  '  * Bug fix: what `customFns` assigned to `addToMsg` turned up in every later report as well'
+ '  * Bug fix: on Linux the HTML report showed 0 as command line, and naming a crash after the EXE failed'
  '* 5.2.0 ⋄ 2026-11-24'
  '  * Steps in `Process` got changed: the Windows Event Log is now written straight after the log file.'
  '  * New parameter `stormGuard` (default 0) limits the crash files written when the same error keeps recurring.'

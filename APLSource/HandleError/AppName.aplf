@@ -5,7 +5,7 @@
  :If 'CLEAR WS'≡wsid
      r←''
  :ElseIf 0=≢wsid
-     r←2⊃⎕NPARTS ExeFromCommandLine 2 ⎕NQ'#' 'GetCommandLine'
+     r←2⊃⎕NPARTS⊃2 ⎕NQ'#' 'GetCommandLineArgs'      ⍝ `GetCommandLine` returns 0 on Linux
  :Else
      r←2⊃⎕NPARTS wsid
  :EndIf
