@@ -1,0 +1,40 @@
+ R←Test_58(stopFlag batchFlag);⎕TRAP;i;list;noOf
+⍝ What `customFns` assigns to `addToMsg` appears in the report of its own crash only, and the
+⍝ application's own `addToMsg` is left as it was
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+⍝ Preconditions...
+ #.⎕SHADOW'HandleErrorParms'
+ #.HandleErrorParms←##.HandleError.CreateParms
+ #.HandleErrorParms.killThreads←0                    ⍝ Killing threads would kill the session's own threads
+ #.HandleErrorParms.errorFolder←GetTempPath⊃⎕SI
+ #.HandleErrorParms.saveErrorWS←0
+ #.HandleErrorParms.addToMsg←'Set by the application'
+ #.⎕SHADOW'TEMP'
+ 'TEMP'#.⎕NS''
+ #.TEMP.⎕FX'∆CustomFns ps' 'ps.addToMsg←(⊆ps.addToMsg),⊂''Added by customFns'''
+ #.HandleErrorParms.customFns←'#.TEMP.∆CustomFns'
+ {}FilesAndDirs.RmDir #.HandleErrorParms.errorFolder
+ {}'CREATE!'FilesAndDirs.CheckPath #.HandleErrorParms.errorFolder
+
+ ⎕TRAP←(405 'E' '406 ##.HandleError.Process #.HandleErrorParms')(999 'C' '. ⍝ Deliberate error')(0 'N')
+ :For i :In ⍳2
+     :Trap 406
+         {⎕SIGNAL ⍵}405
+         →T.GoToTidyUp 1
+     :EndTrap
+ :EndFor
+
+ →T.GoToTidyUp'Set by the application'≢#.HandleErrorParms.addToMsg
+ list←FilesAndDirs.ListFiles #.HandleErrorParms.errorFolder,'/*.html'
+ →T.GoToTidyUp 2≠≢list
+ noOf←{+/'Added by customFns'⍷⊃⎕NGET ⍵}¨list
+ →T.GoToTidyUp 1 1≢noOf                               ⍝ Each report carries the text of its own crash only
+ noOf←{+/'Set by the application'⍷⊃⎕NGET ⍵}¨list
+ →T.GoToTidyUp 1 1≢noOf
+
+ R←T._OK
+
+∆TidyUp:
+ {}FilesAndDirs.RmDir #.HandleErrorParms.errorFolder

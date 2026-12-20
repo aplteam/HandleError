@@ -1,4 +1,4 @@
- {r}←{signal}Process parms;crash;filename;qdmx;TRAP;full;note;⎕IO;⎕ML
+ {r}←{signal}Process parms;crash;filename;qdmx;TRAP;full;note;addToMsg;⎕IO;⎕ML
 ⍝ Records the error that is pending (see `⎕DMX`): log entry, Windows event, error WS, component file, custom
 ⍝ function and HTML page, as far as the parameters ask for them.\\
 ⍝ After that it signals `signal` if that is not 0; otherwise it `⎕OFF`s if `off` is 1, but only in a runtime or
@@ -50,8 +50,10 @@
              crash←SaveErrorWorkspace filename parms crash
              crash.Problems←parms.problems
              crash←SaveCrash filename crash parms
+             addToMsg←parms.addToMsg            ⍝ `parms` belongs to the application: what `customFns` adds
              parms←ExecuteCustomFns parms
              WriteHtmlFile parms crash filename
+             parms.addToMsg←addToMsg            ⍝ ... is meant for this report only
          :EndIf
      :EndTrap
      ⍝ Outside the :Trap: whatever went wrong above, this must still happen
