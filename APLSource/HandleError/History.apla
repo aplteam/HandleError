@@ -1,5 +1,5 @@
 (
- '* 5.2.1 ⋄ 2026-12-20'
+ '* 5.2.1 ⋄ 2026-12-23'
  '  * Bug fix: what `customFns` assigned to `addToMsg` turned up in every later report as well'
  '  * Bug fix: on Linux the HTML report showed 0 as command line, and naming a crash after the EXE failed'
  '  * Package updated: FilesAndDirs 8.1 comes with an important bug fix'

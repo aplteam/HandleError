@@ -1,0 +1,12 @@
+ r←HOME;⎕IO;⎕ML;dir;name;extension
+⍝ Returns folder package was loaded from or current directory or an empty vector if both are not valid
+ ⎕IO←1 ⋄ ⎕ML←1
+ r←'C:/Users/Kai/Projects/APLTree/HandleError'   ⍝ Original source
+ :If ~⎕NEXISTS r
+     (dir name extension)←⎕NPARTS r
+     r←(⊃1 ⎕NPARTS''),(2⊃⎕NPARTS ¯1↓dir),'/',name,extension ⍝ Try current dir
+ :AndIf ~⎕NEXISTS r
+     r←(⊃1 ⎕NPARTS''),name,extension
+ :AndIf ~⎕NEXISTS r
+     r←''
+ :EndIf
